@@ -1,0 +1,21 @@
+organic4597@obsecurity:~$ whoami
+pyochangwoo / Information Security
+defensive security engineering
+
+$ cat lab/focus
+runtime     Linux / eBPF / Falco
+policy      Kubernetes / OPA / Zero Trust
+privacy     DLP / on-device inference
+
+$ ls lab/projects
+ai-dlp-proxy    LLM data protection
+strokespan      iPad-PC streaming
+local-meeting   on-device Korean speech
+synalogue       self-hosted workspace
+
+$ cat honors
+01  제2회 전라남도 웹취약점 경진대회 최우수상
+02  2022 KOSPO 웹서비스 정보보안 경진대회 우수상
+
+$ cat public.stats
+projects 12 / stars 6 / forks 2

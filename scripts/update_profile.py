@@ -1,5 +1,6 @@
 """Refresh public-only GitHub statistics and latest published RSS posts."""
-from html import escape, unescape
+from html import unescape
+from render_terminal import build_outputs, readme_terminal
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit, quote
@@ -31,39 +32,6 @@ def public_repos():
             return result
     raise ValueError("Pagination limit reached")
 
-def render_fetch(repos):
-    stars = sum(r.get("stargazers_count", 0) for r in repos)
-    forks = sum(r.get("forks_count", 0) for r in repos)
-    console = [
-        "organic4597@obsecurity:~$ whoami",
-        "pyochangwoo / Information Security",
-        "defensive security engineering",
-        "",
-        "$ cat lab/focus",
-        "runtime    Linux / eBPF / Falco",
-        "policy     Kubernetes / OPA",
-        "boundary   network / Zero Trust",
-        "privacy    DLP / on-device AI",
-        "",
-        "$ ls lab/projects",
-        "ai-dlp-proxy    LLM data protection",
-        "strokespan      iPad-PC streaming",
-        "local-meeting   on-device speech",
-        "synalogue       self-hosted workspace",
-        "",
-        "$ cat public.stats",
-        f"projects   {len(repos)}",
-        f"stars      {stars}",
-        f"forks      {forks}",
-    ]
-    portrait_url = "https://raw.githubusercontent.com/organic4597/organic4597/main/assets/portrait.svg"
-    return (
-        '<table>\n<tr>\n<td width="45%" align="center" valign="middle">\n'
-        f'<img src="{portrait_url}" width="350" alt="안경과 청색 눈물 한 방울을 고정폭 문자로 표현한 인광 초상화">\n'
-        '</td>\n<td width="55%" valign="middle">\n<pre>'
-        + escape("\n".join(console)) + '</pre>\n</td>\n</tr>\n</table>'
-    )
-
 def markdown_title(raw):
     cleaned = " ".join(unescape(raw).split())[:180]
     # HTML entities prevent feed titles from becoming markup in the README.
@@ -90,7 +58,8 @@ def render_blog(data):
 
 def main():
     repos = public_repos()
-    summary = render_fetch(repos)
+    summary = readme_terminal()
+    assets = build_outputs(repos)
     blog = render_blog(fetch(BLOG))
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
@@ -102,6 +71,8 @@ def main():
     if new.count(start) != 1 or new.count(end) != 1 or new.index(start) >= new.index(end):
         raise ValueError("Fetch markers missing or ambiguous")
     new = new[:new.index(start)+len(start)] + "\n" + summary + "\n" + new[new.index(end):]
+    for name, value in assets.items():
+        (ROOT / "assets" / name).write_text(value, encoding="utf-8", newline="\n")
     readme.write_text(new, encoding="utf-8", newline="\n")
 
 if __name__ == "__main__":

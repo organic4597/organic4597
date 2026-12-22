@@ -1,36 +1,11 @@
 <!-- FETCH:START -->
-<table>
-<tr>
-<td width="45%" align="center" valign="middle">
-<img src="https://raw.githubusercontent.com/organic4597/organic4597/main/assets/portrait.svg" width="350" alt="안경과 청색 눈물 한 방울을 고정폭 문자로 표현한 인광 초상화">
-</td>
-<td width="55%" valign="middle">
-<pre>organic4597@obsecurity:~$ whoami
-pyochangwoo / Information Security
-defensive security engineering
-
-$ cat lab/focus
-runtime    Linux / eBPF / Falco
-policy     Kubernetes / OPA
-boundary   network / Zero Trust
-privacy    DLP / on-device AI
-
-$ ls lab/projects
-ai-dlp-proxy    LLM data protection
-strokespan      iPad-PC streaming
-local-meeting   on-device speech
-synalogue       self-hosted workspace
-
-$ cat public.stats
-projects   12
-stars      6
-forks      2</pre>
-</td>
-</tr>
-</table>
+<picture>
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/organic4597/organic4597/main/assets/terminal-compact.svg">
+  <img src="https://raw.githubusercontent.com/organic4597/organic4597/main/assets/terminal.svg" width="100%" alt="organic4597의 공개 터미널: ASCII 초상화, 정보보안 전공, 프로젝트, 경진대회 수상 및 공개 GitHub 통계">
+</picture>
 <!-- FETCH:END -->
 
-[기술 블로그](https://blog.pyochang.online/) · [공개 저장소](https://github.com/organic4597?tab=repositories) · [초상화 문자 원본](assets/portrait.txt)
+[기술 블로그](https://blog.pyochang.online/) · [공개 저장소](https://github.com/organic4597?tab=repositories) · [터미널 텍스트로 읽기](assets/terminal.txt) · [초상화 문자 원본](assets/portrait.txt)
 
 
 ## Projects
@@ -46,6 +21,11 @@ PC 화면을 iPad로 보내고 Apple Pencil 입력을 PC로 돌려보냅니다. 
 
 **04 / [SynaLogue](https://github.com/organic4597/SynaLogue)** · `Rust` `PostgreSQL`<br>
 사람과 AI 에이전트가 같은 작업 공간에서 대화를 작업으로 바꾸고 Markdown 문서를 함께 검토합니다. 문서 수정은 버전과 편집 임대로 관리하고, 에이전트에는 MCP로 작업을 인계하는 셀프호스팅 플랫폼입니다. [설계 문서 ↗](https://github.com/organic4597/SynaLogue/blob/main/docs/architecture.md)
+
+## Honors
+
+- 제2회 전라남도 웹취약점 경진대회 최우수상
+- 2022 KOSPO 웹서비스 정보보안 경진대회 우수상
 
 ## Lab notes
 
