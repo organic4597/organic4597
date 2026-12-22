@@ -32,7 +32,6 @@ forks      2</pre>
 
 [기술 블로그](https://blog.pyochang.online/) · [공개 저장소](https://github.com/organic4597?tab=repositories) · [초상화 문자 원본](assets/portrait.txt)
 
-정보보안학을 전공하며 **데이터가 어디로 나가고, 시스템 안에 어떤 흔적이 남는지** 살펴봅니다. LLM에 요청을 보내기 직전 개인정보를 가리는 프록시를 만들었고, 회의 음성은 기기 안에서 전사해 외부로 보내지 않아도 되도록 했습니다. 클라우드 환경에서는 Linux 런타임 이벤트를 보는 Falco와 접근 정책을 다루는 OPA를 실험합니다.
 
 ## Projects
 
