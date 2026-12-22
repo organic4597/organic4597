@@ -1,12 +1,10 @@
 """Refresh public-only GitHub statistics and latest published RSS posts."""
-from collections import Counter
-from html import escape, unescape
+from html import unescape
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit, quote
 import json
 import os
-import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,20 +31,36 @@ def public_repos():
             return result
     raise ValueError("Pagination limit reached")
 
-def render_stats(repos):
+def render_fetch(repos):
     stars = sum(r.get("stargazers_count", 0) for r in repos)
     forks = sum(r.get("forks_count", 0) for r in repos)
-    langs = Counter(r["language"] for r in repos if r.get("language"))
-    metrics = [(len(repos), "PUBLIC PROJECTS"), (stars, "STARS"), (forks, "FORKS"), (len(langs), "LANGUAGES")]
-    sections = []
-    for i, (n, label) in enumerate(metrics):
-        x = 24 + i * 228
-        sections.append(f'<rect x="{x}" y="24" width="216" height="89" rx="10" fill="#192846" stroke="#344A70"/><text x="{x+16}" y="51" fill="#A9BCDF" font-size="12" letter-spacing="1">{label}</text><text x="{x+16}" y="96" font-size="36" font-weight="700" fill="#F1F5FF">{n}</text>')
-    summary = "  ·  ".join(f"{lang} {count}" for lang, count in langs.most_common(5))
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="164" viewBox="0 0 960 164" role="img" aria-label="Public GitHub project statistics">'
-            '<rect x=".5" y=".5" width="959" height="163" rx="14" fill="#111D33" stroke="#344A70"/>'
-            '<g font-family="Arial,Helvetica,sans-serif">' + "".join(sections)
-            + f'<text x="24" y="143" fill="#8CB1FF" font-size="14">PRIMARY LANGUAGES</text><text x="190" y="143" fill="#C8D6F0" font-size="14">{escape(summary or "No language data")}</text></g></svg>\n')
+    info = [
+        "organic4597@github",
+        "-----------------------------",
+        "focus     AI security",
+        "          Local inference",
+        "          Network systems",
+        "",
+        "lang      Rust, Python, C/C++",
+        "          Swift, TypeScript",
+        "systems   Linux, Docker, K8s",
+        "security  DLP, Falco, OPA",
+        "",
+        "[ selected work ]",
+        "privacy   AI DLP Proxy",
+        "stream    StrokeSpan",
+        "voice     Local Meeting",
+        "collab    SynaLogue",
+        "",
+        "[ public git ]",
+        f"repos {len(repos)}  /  stars {stars}  /  forks {forks}",
+        "",
+    ]
+    portrait = (ROOT / "assets" / "portrait.txt").read_text(encoding="utf-8").splitlines()
+    if len(portrait) != len(info) or max(map(len, portrait)) > 25:
+        raise ValueError("Portrait and fetch layout do not match")
+    rows = [art.ljust(25) + "   " + line if line else art for art, line in zip(portrait, info)]
+    return "\n".join(["```text", "$ profile-fetch", "", *rows, "```"])
 
 def markdown_title(raw):
     cleaned = " ".join(unescape(raw).split())[:180]
@@ -74,10 +88,7 @@ def render_blog(data):
 
 def main():
     repos = public_repos()
-    stats = render_stats(repos)
-    stars = sum(r.get("stargazers_count", 0) for r in repos)
-    forks = sum(r.get("forks_count", 0) for r in repos)
-    summary = f"**{len(repos)}** public projects · **{stars}** stars · **{forks}** forks"
+    summary = render_fetch(repos)
     blog = render_blog(fetch(BLOG))
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
@@ -85,11 +96,10 @@ def main():
     if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
         raise ValueError("Blog markers missing or ambiguous")
     new = text[:text.index(start)+len(start)] + "\n" + blog + "\n" + text[text.index(end):]
-    start, end = "<!-- STATS:START -->", "<!-- STATS:END -->"
+    start, end = "<!-- FETCH:START -->", "<!-- FETCH:END -->"
     if new.count(start) != 1 or new.count(end) != 1 or new.index(start) >= new.index(end):
-        raise ValueError("Stats markers missing or ambiguous")
+        raise ValueError("Fetch markers missing or ambiguous")
     new = new[:new.index(start)+len(start)] + "\n" + summary + "\n" + new[new.index(end):]
-    (ROOT / "assets" / "activity.svg").write_text(stats, encoding="utf-8", newline="\n")
     readme.write_text(new, encoding="utf-8", newline="\n")
 
 if __name__ == "__main__":

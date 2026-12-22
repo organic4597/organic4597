@@ -1,87 +1,49 @@
-<div align="center">
-  <img src="assets/header.svg" alt="pyochangwoo | AI, Security & Systems Engineering" width="100%">
-  <br>
-  <a href="https://blog.pyochang.online/"><img src="https://img.shields.io/badge/TECH_BLOG-Obsecurity-315BE8?style=flat-square&logo=readthedocs&logoColor=white" alt="Technical blog"></a>
-  <a href="https://github.com/organic4597?tab=repositories"><img src="https://img.shields.io/badge/OPEN_SOURCE-Repositories-18243D?style=flat-square&logo=github&logoColor=white" alt="Repositories"></a>
-</div>
+<!-- FETCH:START -->
+```text
+$ profile-fetch
 
-LLM에 보내기 전 민감정보를 가리고, 회의 음성은 Mac에서 문자로 바꿉니다.
-iPad와 PC를 직접 연결하는 스트리밍 도구와 사람·AI 에이전트 협업 플랫폼도 개발합니다.
+          ⢠⣤⣴⣦⢀⣠⣤⣀⡀         organic4597@github
+      ⢀⣤⠤⢤⣄⣀⡬⣭⠾⠷⠶⣬⣙⢿⣷⣄      -----------------------------
+    ⢀⡴⣫⡤⢤⠠⣽⣿⣿⣯⣤   ⠙⠈⠷⠙⣧     focus     AI security
+    ⣼⡷⢋⣤⣬⣤⠉⠟⢿⣿⣿       ⠘⣧              Local inference
+    ⣿⢡⡏       ⢸        ⢸              Network systems
+    ⢉⣸        ⢸⡆⣇ ⣀    ⠛
+   ⣰⣿⡟⠓⢶⡀  ⣀⣀⣀⠈⠳⠿⣦⣿⣦⠇⢰⣤⣩    lang      Rust, Python, C/C++
+   ⣿⢸⡷⠛⢻⣇⡀⡾⠿⣤⡉⠻⡄⢀⣤⣹⣧⣄⡼⣿⠓              Swift, TypeScript
+   ⠈⣿⣧⣴⠟⠉⠉⣧ ⠈⢷⢠⡟⢻⣿⡋⠻⣿⢗⡿     systems   Linux, Docker, K8s
+    ⣷  ⣀⣀⡀⠈⠳⢶⠷⠛ ⠈⢣⣇⣠⡿⠛⠁     security  DLP, Falco, OPA
+    ⠘⢧⡈⠋⠉⢻  ⠈⠁ ⣀⡀⣌⠋⠁
+      ⠙⠷⣄⣀⣀⣠⡴⠶⠛⠉⢹⡇          [ selected work ]
+      ⢀⣤⣬⣭⣽⠁   ⢀⣼⣧⡀         privacy   AI DLP Proxy
+   ⢀⣤⠾⣻⠏ ⢾⡙⢦⣤⣤⣾⣿⢟⣫⡉⠳⣄       stream    StrokeSpan
+ ⢀⡴⠋⠁⣰⠇   ⠻⠶⠶⠾⠋⠁⠈⠙⢿⣶⣌⣛⣦     voice     Local Meeting
+⣴⣶⣧⣀⢠⡏             ⢈⠻⣿⣿     collab    SynaLogue
+⠙⠳⠿⢿⣿ ⣴  ⢀⡀ ⣀ ⣤⡀  ⢠⡏ ⢸⣿
+    ⡿ ⣿⣰⢏⡾⠁⣼⣽⣦⡏⣻⠄ ⣼  ⢸⣿⡆    [ public git ]
+      ⠘⠋⠘⠓⠶⣿⠘⠙⣷⠋  ⢿⣠⡄ ⢸⣧⡀   repos 12  /  stars 6  /  forks 2
+                   ⠿⣿⣿⣿⡾⠇
+```
+<!-- FETCH:END -->
 
-**Focus:** AI security · local inference · network & systems engineering
+[Obsecurity · 기술 블로그](https://blog.pyochang.online/)  /  [전체 저장소](https://github.com/organic4597?tab=repositories)
 
-## Selected projects
+LLM에 보내기 전 민감정보를 가리고, Mac에서 회의 음성을 문자로 바꿉니다. iPad와 PC를 직접 연결하는 스트리밍 도구와 사람·AI 에이전트 협업 플랫폼도 만듭니다.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+## Projects
 
-### [AI DLP Proxy](https://github.com/organic4597/ai-dlp-proxy)
-`AI SECURITY` · `PYTHON`
+**01 / [AI DLP Proxy](https://github.com/organic4597/ai-dlp-proxy)** · `Python`<br>
+LLM API 요청의 민감정보를 탐지하고 가립니다. 규칙 기반 탐지와 선택형 로컬 언어 모델을 함께 사용합니다. [탐지 구조 ↗](https://github.com/organic4597/ai-dlp-proxy#아키텍처)
 
-LLM API 요청에 포함된 민감정보를 탐지·마스킹하는 DLP 프록시. 규칙 기반 탐지, ML 오탐 필터와 선택형 로컬 SLM을 결합합니다.
+**02 / [StrokeSpan](https://github.com/organic4597/strokespan)** · `Rust` `Swift`<br>
+PC 화면을 iPad로 보고 Apple Pencil로 그립니다. USB 또는 로컬 네트워크로 영상·입력·오디오를 주고받습니다. [프로토콜 ↗](https://github.com/organic4597/strokespan/blob/main/docs/wiki/Architecture-and-Protocol.md) · [다운로드 ↗](https://strokespan.pyochang.online/)
 
-[Architecture ↗](https://github.com/organic4597/ai-dlp-proxy#아키텍처)
+**03 / [Local Meeting](https://github.com/organic4597/obsidian-local-meeting)** · `Obsidian`<br>
+Mac에서 한국어 회의를 녹음·전사하고 화자를 구분합니다. 회의록은 Obsidian에서 읽고 수정합니다. [10초 시연 ↗](https://organic4597.github.io/obsidian-local-meeting/?lang=ko#demo) · [다운로드 ↗](https://github.com/organic4597/obsidian-local-meeting/releases/latest)
 
-</td>
-<td width="50%" valign="top">
+**04 / [SynaLogue](https://github.com/organic4597/SynaLogue)** · `Rust` `PostgreSQL`<br>
+사람과 AI 에이전트가 대화에서 작업을 만들고 Markdown 문서를 함께 검토하는 셀프호스팅 협업 플랫폼입니다. [설계 문서 ↗](https://github.com/organic4597/SynaLogue/blob/main/docs/architecture.md)
 
-### [StrokeSpan](https://github.com/organic4597/strokespan)
-`SYSTEMS` · `RUST / SWIFT`
-
-iPad와 PC 사이의 저지연 화면 스트리밍, Apple Pencil 입력 및 양방향 오디오. USB와 로컬 네트워크 연결을 지원합니다.
-
-[Protocol ↗](https://github.com/organic4597/strokespan/blob/main/docs/wiki/Architecture-and-Protocol.md) · [Downloads ↗](https://strokespan.pyochang.online/)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### [Local Meeting](https://github.com/organic4597/obsidian-local-meeting)
-`LOCAL AI` · `OBSIDIAN`
-
-Apple Silicon에서 한국어 회의를 녹음·전사하고 화자를 구분하는 Obsidian 플러그인. 녹음·전사·화자 구분은 Mac에서 처리하고, 결과는 Obsidian 회의록으로 남깁니다.
-
-[Demo ↗](https://organic4597.github.io/obsidian-local-meeting/?lang=ko#demo) · [Downloads ↗](https://github.com/organic4597/obsidian-local-meeting/releases/latest)
-
-</td>
-<td width="50%" valign="top">
-
-### [SynaLogue](https://github.com/organic4597/SynaLogue)
-`COLLABORATION` · `RUST / POSTGRESQL`
-
-사람과 AI 에이전트를 위한 셀프호스팅 협업 플랫폼. 문서 버전·검토, 작업 인계 및 MCP 연동을 중심으로 개발 중입니다.
-
-[Architecture ↗](https://github.com/organic4597/SynaLogue/blob/main/docs/architecture.md)
-
-</td>
-</tr>
-</table>
-
-## Technology stack
-
-**Languages**
-
-<img src="https://skillicons.dev/icons?i=rust,python,cpp,c,ts,swift&theme=dark" alt="Rust, Python, C++, C, TypeScript, Swift">
-
-**Infrastructure & tooling**
-
-<img src="https://skillicons.dev/icons?i=linux,docker,kubernetes,postgres,git,githubactions&theme=dark" alt="Linux, Docker, Kubernetes, PostgreSQL, Git, GitHub Actions">
-
-**Security & AI:** Falco · OPA · eBPF · mitmproxy · PyTorch · llama.cpp
-
-## Open source activity
-
-<img src="assets/activity.svg" width="100%" alt="Public repositories, stars, forks and primary-language breakdown">
-
-<!-- STATS:START -->
-**12** public projects · **6** stars · **2** forks
-<!-- STATS:END -->
-
-<sub>Public, non-fork, non-archived repositories only. Language counts represent repository primary languages, not proficiency or lines of code. Updated daily.</sub>
-
-## From the blog
+## Blog
 
 <!-- BLOG:START -->
 - [&#91;StrokeSpan 개발기 5&#93; '딱 봐도 AI가 만든 UI 같아요': 전 플랫폼 대수술과 SSO 탈출기](https://blog.pyochang.online/projects/strokespan/05-design-sso)
@@ -93,4 +55,4 @@ Apple Silicon에서 한국어 회의를 녹음·전사하고 화자를 구분하
 [All posts ↗](https://blog.pyochang.online/)
 <!-- BLOG:END -->
 
-<sub>Visuals: [Skill Icons](https://github.com/tandpfun/skill-icons) · [Shields.io](https://github.com/badges/shields) · custom SVGs and public GitHub/RSS data</sub>
+<sub>터미널 통계는 직접 관리하는 공개 저장소의 합계입니다. 포크·보관 처리한 저장소와 이 프로필 저장소는 제외하며, 블로그 RSS와 함께 매일 갱신합니다.</sub>
