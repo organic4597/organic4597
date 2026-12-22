@@ -1,5 +1,5 @@
 """Refresh public-only GitHub statistics and latest published RSS posts."""
-from html import unescape
+from html import escape, unescape
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit, quote
@@ -34,33 +34,35 @@ def public_repos():
 def render_fetch(repos):
     stars = sum(r.get("stargazers_count", 0) for r in repos)
     forks = sum(r.get("forks_count", 0) for r in repos)
-    info = [
-        "organic4597@github",
-        "-----------------------------",
-        "focus     AI security",
-        "          Local inference",
-        "          Network systems",
+    console = [
+        "organic4597@obsecurity:~$ whoami",
+        "pyochangwoo / Information Security",
+        "defensive security engineering",
         "",
-        "lang      Rust, Python, C/C++",
-        "          Swift, TypeScript",
-        "systems   Linux, Docker, K8s",
-        "security  DLP, Falco, OPA",
+        "$ cat lab/focus",
+        "runtime    Linux / eBPF / Falco",
+        "policy     Kubernetes / OPA",
+        "boundary   network / Zero Trust",
+        "privacy    DLP / on-device AI",
         "",
-        "[ selected work ]",
-        "privacy   AI DLP Proxy",
-        "stream    StrokeSpan",
-        "voice     Local Meeting",
-        "collab    SynaLogue",
+        "$ ls lab/projects",
+        "ai-dlp-proxy    LLM data protection",
+        "strokespan      iPad-PC streaming",
+        "local-meeting   on-device speech",
+        "synalogue       self-hosted workspace",
         "",
-        "[ public git ]",
-        f"repos {len(repos)}  /  stars {stars}  /  forks {forks}",
-        "",
+        "$ cat public.stats",
+        f"projects   {len(repos)}",
+        f"stars      {stars}",
+        f"forks      {forks}",
     ]
-    portrait = (ROOT / "assets" / "portrait.txt").read_text(encoding="utf-8").splitlines()
-    if len(portrait) != len(info) or max(map(len, portrait)) > 25:
-        raise ValueError("Portrait and fetch layout do not match")
-    rows = [art.ljust(25) + "   " + line if line else art for art, line in zip(portrait, info)]
-    return "\n".join(["```text", "$ profile-fetch", "", *rows, "```"])
+    portrait_url = "https://raw.githubusercontent.com/organic4597/organic4597/main/assets/portrait.svg"
+    return (
+        '<table>\n<tr>\n<td width="45%" align="center" valign="middle">\n'
+        f'<img src="{portrait_url}" width="350" alt="안경과 청색 눈물 한 방울을 고정폭 문자로 표현한 인광 초상화">\n'
+        '</td>\n<td width="55%" valign="middle">\n<pre>'
+        + escape("\n".join(console)) + '</pre>\n</td>\n</tr>\n</table>'
+    )
 
 def markdown_title(raw):
     cleaned = " ".join(unescape(raw).split())[:180]

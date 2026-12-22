@@ -1,49 +1,54 @@
 <!-- FETCH:START -->
-```text
-$ profile-fetch
+<table>
+<tr>
+<td width="45%" align="center" valign="middle">
+<img src="https://raw.githubusercontent.com/organic4597/organic4597/main/assets/portrait.svg" width="350" alt="안경과 청색 눈물 한 방울을 고정폭 문자로 표현한 인광 초상화">
+</td>
+<td width="55%" valign="middle">
+<pre>organic4597@obsecurity:~$ whoami
+pyochangwoo / Information Security
+defensive security engineering
 
-          ⢠⣤⣴⣦⢀⣠⣤⣀⡀         organic4597@github
-      ⢀⣤⠤⢤⣄⣀⡬⣭⠾⠷⠶⣬⣙⢿⣷⣄      -----------------------------
-    ⢀⡴⣫⡤⢤⠠⣽⣿⣿⣯⣤   ⠙⠈⠷⠙⣧     focus     AI security
-    ⣼⡷⢋⣤⣬⣤⠉⠟⢿⣿⣿       ⠘⣧              Local inference
-    ⣿⢡⡏       ⢸        ⢸              Network systems
-    ⢉⣸        ⢸⡆⣇ ⣀    ⠛
-   ⣰⣿⡟⠓⢶⡀  ⣀⣀⣀⠈⠳⠿⣦⣿⣦⠇⢰⣤⣩    lang      Rust, Python, C/C++
-   ⣿⢸⡷⠛⢻⣇⡀⡾⠿⣤⡉⠻⡄⢀⣤⣹⣧⣄⡼⣿⠓              Swift, TypeScript
-   ⠈⣿⣧⣴⠟⠉⠉⣧ ⠈⢷⢠⡟⢻⣿⡋⠻⣿⢗⡿     systems   Linux, Docker, K8s
-    ⣷  ⣀⣀⡀⠈⠳⢶⠷⠛ ⠈⢣⣇⣠⡿⠛⠁     security  DLP, Falco, OPA
-    ⠘⢧⡈⠋⠉⢻  ⠈⠁ ⣀⡀⣌⠋⠁
-      ⠙⠷⣄⣀⣀⣠⡴⠶⠛⠉⢹⡇          [ selected work ]
-      ⢀⣤⣬⣭⣽⠁   ⢀⣼⣧⡀         privacy   AI DLP Proxy
-   ⢀⣤⠾⣻⠏ ⢾⡙⢦⣤⣤⣾⣿⢟⣫⡉⠳⣄       stream    StrokeSpan
- ⢀⡴⠋⠁⣰⠇   ⠻⠶⠶⠾⠋⠁⠈⠙⢿⣶⣌⣛⣦     voice     Local Meeting
-⣴⣶⣧⣀⢠⡏             ⢈⠻⣿⣿     collab    SynaLogue
-⠙⠳⠿⢿⣿ ⣴  ⢀⡀ ⣀ ⣤⡀  ⢠⡏ ⢸⣿
-    ⡿ ⣿⣰⢏⡾⠁⣼⣽⣦⡏⣻⠄ ⣼  ⢸⣿⡆    [ public git ]
-      ⠘⠋⠘⠓⠶⣿⠘⠙⣷⠋  ⢿⣠⡄ ⢸⣧⡀   repos 12  /  stars 6  /  forks 2
-                   ⠿⣿⣿⣿⡾⠇
-```
+$ cat lab/focus
+runtime    Linux / eBPF / Falco
+policy     Kubernetes / OPA
+boundary   network / Zero Trust
+privacy    DLP / on-device AI
+
+$ ls lab/projects
+ai-dlp-proxy    LLM data protection
+strokespan      iPad-PC streaming
+local-meeting   on-device speech
+synalogue       self-hosted workspace
+
+$ cat public.stats
+projects   12
+stars      6
+forks      2</pre>
+</td>
+</tr>
+</table>
 <!-- FETCH:END -->
 
-[Obsecurity · 기술 블로그](https://blog.pyochang.online/)  /  [전체 저장소](https://github.com/organic4597?tab=repositories)
+[기술 블로그](https://blog.pyochang.online/) · [공개 저장소](https://github.com/organic4597?tab=repositories) · [초상화 문자 원본](assets/portrait.txt)
 
-LLM에 보내기 전 민감정보를 가리고, Mac에서 회의 음성을 문자로 바꿉니다. iPad와 PC를 직접 연결하는 스트리밍 도구와 사람·AI 에이전트 협업 플랫폼도 만듭니다.
+정보보안학을 전공하며 **데이터가 어디로 나가고, 시스템 안에 어떤 흔적이 남는지** 살펴봅니다. LLM에 요청을 보내기 직전 개인정보를 가리는 프록시를 만들었고, 회의 음성은 기기 안에서 전사해 외부로 보내지 않아도 되도록 했습니다. 클라우드 환경에서는 Linux 런타임 이벤트를 보는 Falco와 접근 정책을 다루는 OPA를 실험합니다.
 
 ## Projects
 
-**01 / [AI DLP Proxy](https://github.com/organic4597/ai-dlp-proxy)** · `Python`<br>
-LLM API 요청의 민감정보를 탐지하고 가립니다. 규칙 기반 탐지와 선택형 로컬 언어 모델을 함께 사용합니다. [탐지 구조 ↗](https://github.com/organic4597/ai-dlp-proxy#아키텍처)
+**01 / [AI DLP Proxy](https://github.com/organic4597/ai-dlp-proxy)** · `Python` `mitmproxy`<br>
+LLM 요청이 외부 서비스에 도달하기 전에 민감정보를 찾고 마스킹합니다. 요청을 해석하는 프록시와 탐지 엔진은 Unix 소켓으로 분리했습니다. 정형 식별자는 규칙으로 찾고, 문맥이 필요한 경우에는 로컬 소형 언어 모델을 선택해 사용합니다. [탐지 구조 ↗](https://github.com/organic4597/ai-dlp-proxy#아키텍처)
 
 **02 / [StrokeSpan](https://github.com/organic4597/strokespan)** · `Rust` `Swift`<br>
-PC 화면을 iPad로 보고 Apple Pencil로 그립니다. USB 또는 로컬 네트워크로 영상·입력·오디오를 주고받습니다. [프로토콜 ↗](https://github.com/organic4597/strokespan/blob/main/docs/wiki/Architecture-and-Protocol.md) · [다운로드 ↗](https://strokespan.pyochang.online/)
+PC 화면을 iPad로 보내고 Apple Pencil 입력을 PC로 돌려보냅니다. USB 또는 로컬 네트워크를 사용하며, 하드웨어 영상 인코딩과 혼잡 시 전송률 조절로 필기 중 화면이 밀리는 문제를 다룹니다. [전송 구조 ↗](https://github.com/organic4597/strokespan/blob/main/docs/wiki/Architecture-and-Protocol.md) · [다운로드 ↗](https://strokespan.pyochang.online/)
 
-**03 / [Local Meeting](https://github.com/organic4597/obsidian-local-meeting)** · `Obsidian`<br>
-Mac에서 한국어 회의를 녹음·전사하고 화자를 구분합니다. 회의록은 Obsidian에서 읽고 수정합니다. [10초 시연 ↗](https://organic4597.github.io/obsidian-local-meeting/?lang=ko#demo) · [다운로드 ↗](https://github.com/organic4597/obsidian-local-meeting/releases/latest)
+**03 / [Local Meeting](https://github.com/organic4597/obsidian-local-meeting)** · `Obsidian` `Local AI`<br>
+한국어 회의를 Mac에서 녹음·전사하고, 화자와 발언 시점을 Obsidian 회의록에 연결합니다. 외부 AI 요약은 선택 사항이라 음성을 전사하는 과정에 외부 서비스가 필요하지 않습니다. [10초 시연 ↗](https://organic4597.github.io/obsidian-local-meeting/?lang=ko#demo) · [다운로드 ↗](https://github.com/organic4597/obsidian-local-meeting/releases/latest)
 
 **04 / [SynaLogue](https://github.com/organic4597/SynaLogue)** · `Rust` `PostgreSQL`<br>
-사람과 AI 에이전트가 대화에서 작업을 만들고 Markdown 문서를 함께 검토하는 셀프호스팅 협업 플랫폼입니다. [설계 문서 ↗](https://github.com/organic4597/SynaLogue/blob/main/docs/architecture.md)
+사람과 AI 에이전트가 같은 작업 공간에서 대화를 작업으로 바꾸고 Markdown 문서를 함께 검토합니다. 문서 수정은 버전과 편집 임대로 관리하고, 에이전트에는 MCP로 작업을 인계하는 셀프호스팅 플랫폼입니다. [설계 문서 ↗](https://github.com/organic4597/SynaLogue/blob/main/docs/architecture.md)
 
-## Blog
+## Lab notes
 
 <!-- BLOG:START -->
 - [&#91;StrokeSpan 개발기 5&#93; '딱 봐도 AI가 만든 UI 같아요': 전 플랫폼 대수술과 SSO 탈출기](https://blog.pyochang.online/projects/strokespan/05-design-sso)
